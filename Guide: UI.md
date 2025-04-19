@@ -14,7 +14,7 @@ You typically start with something like this,
 local namespace = vim.api.nvim_create_namespace("ui");
 
 vim.ui_attach(namespace, {
-    ext_message = true,
+    ext_messages = true,
     -- ext_cmdline = true
 }, function (event, ...)
     --- {event}, Event name
