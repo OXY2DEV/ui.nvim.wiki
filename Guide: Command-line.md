@@ -28,11 +28,11 @@ As each event type give information regarding different states of the command-li
 local cmd = {};
 
 cmd.state = {
-	pos = 0,       -- Cursor position.
-	firstc = ":",  -- Type of command-line.
-	indent = 0,    -- Indentation of the text.
-	level = 1,     -- Command-line level(unused).
-	prompt = nil,  -- Prompt text.
+    pos = 0,       -- Cursor position.
+    firstc = ":",  -- Type of command-line.
+    indent = 0,    -- Indentation of the text.
+    level = 1,     -- Command-line level(unused).
+    prompt = nil,  -- Prompt text.
 
     content = {},  -- Text to show int the command-line.
 };
@@ -133,12 +133,12 @@ Now that we have completed drawing the command-line. We have to handle the diffe
 ```lua
 cmd.msg_show = function (content, pos, firstc, prompt, indent, level)
     cmd.state = vim.tbl_extend("force", cmd.state, {
-		content = content,
-		pos = pos,
-		firstc = firstc,
-		prompt = prompt,
-		indent = indent,
-		level = level,
+        content = content,
+        pos = pos,
+        firstc = firstc,
+        prompt = prompt,
+        indent = indent,
+        level = level,
     });
 
     vim.schedule(cmd.render);
@@ -146,8 +146,8 @@ end
 
 cmdline.cmdline_pos = function (pos, level)
     cmd.state = vim.tbl_extend("force", cmd.state, {
-		pos = pos,
-		level = level,
+        pos = pos,
+        level = level,
     });
 
     vim.schedule(cmd.render);
@@ -181,5 +181,4 @@ To get around this you can either,
 - Create a new hidden window whenever a new tab gets created.
 
 I personally prefer the 2nd approach as it's easier to implement, but either of them should work.
-
 
