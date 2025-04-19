@@ -17,6 +17,8 @@ The `ext_cmdline` UI element receives the following events,
 
 ## 📦 Handling command-line state
 
+> You can see how I implemented this [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L15-L35).
+
 >[!TIP]
 > You should check out `:h ui-cmdline` to see which states each event provides.
 
@@ -37,6 +39,8 @@ cmd.state = {
 ```
 
 ## 💻 The command-line
+
+> You can see how I implemented this [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L209-L336).
 
 >[!TIP]
 > You can check out hoe I create the needed buffers & windows [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L51-L88).
@@ -70,6 +74,8 @@ cmd.win = vim.api.nvim_open_win(cmd.buf, false, {
 ```
 
 ## 📝 Command-line Text
+
+> You can see how I implemented this [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/utils.lua#L138-L206).
 
 The `content` key contains parts that creates the command-line text. As we are going to use `tree-sitter` for syntax highlighting we won't be using the highlight group provided there.
 
@@ -120,6 +126,8 @@ end
 
 ## 🔰 Handling different events
 
+> You can see how I implemented this [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L346-L483).
+
 Now that we have completed drawing the command-line. We have to handle the different events,
 
 ```lua
@@ -136,7 +144,6 @@ cmd.msg_show = function (content, pos, firstc, prompt, indent, level)
     vim.schedule(cmd.render);
 end
 
-
 cmdline.cmdline_pos = function (pos, level)
     cmd.state = vim.tbl_extend("force", cmd.state, {
 		pos = pos,
@@ -144,6 +151,13 @@ cmdline.cmdline_pos = function (pos, level)
     });
 
     vim.schedule(cmd.render);
+end
+
+cmdline.cmdline_hide = function ()
+    vim.schedule(function ()
+        -- Hide the command-line window.
+        pcall(vim.api.nvim_win_set_config, cmd.win, { hide = true });
+    end);
 end
 
 cmd.handle = function (event, ...)
@@ -154,5 +168,18 @@ cmd.handle = function (event, ...)
     pcall(cmd[event], ...);
 end
 ```
+
+## 🪟 Tabs
+
+> You can see how I implemented this [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L51-L93) and [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L482-L486).
+
+You might've noticed by now that the command-line window only shows up in the first open `tab`.
+
+To get around this you can either,
+
+- Delete the last window and create a new window when switching tabs(see `:h TabEnter`).
+- Create a new hidden window whenever a new tab gets created.
+
+I personally prefer the 2nd approach as it's easier to implement, but either of them should work.
 
 
