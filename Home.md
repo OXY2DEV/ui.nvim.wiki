@@ -40,3 +40,35 @@ Everything starts at the `vim.ui_attach()` function in `ui.lua`. The UI events c
 
 A map(see [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui.lua#L9-L39)) is used to determine the sub-module an event is supposed to go to.
 
+## 📝 Event handling
+
+Each sub-module has a `handle()` function for handling various event types. A `setup()` function may optionally exist within the sub-module(s) that will get called when the plugin loads.
+
+Event callbacks wrapped in a `pcall()` to prevent internal errors from disrupting the user.
+
+### 🔰 Command-line
+
+The command-line(aka `cmdline.lua`) sub-module works by updating a command-line state variable(see [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L15-L21)).
+
+The state later gets read by the `__render()` function which populates a buffer with the necessary lines of text. This buffer then gets shown in a window.
+
+> In most cases the `__render()` function gets scheduled(instead of immediately executing). However, when commands have previews(e.g. `:s/`) it gets executed immediately.
+
+### 🔰 Messages
+
+The messages sub-module(aka `mesaage.lua`) works by using a table(see [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L34-L37)) to store messages.
+
+> Messages initially gets stored in the `message.visible` table which represents the messages that will be shown to the user. Each message entry later gets removed from this table, which hides them from the user.
+>
+> Most messages gets also stored in `message.history` table. You can view them via `:messages` command and using the internal message history.
+
+### 🔰 Completion
+
+The completion sub-module(aka `popup.lua`) is used to show completions. It works by maintaining a completion state(like the command-line).
+
+When `__render()` gets called it reads each entry in the completion menu and writes them to a buffer which gets shown in the completion/pop-up window.
+
+### 🔰 Line-grid
+
+Currently has no use.
+
