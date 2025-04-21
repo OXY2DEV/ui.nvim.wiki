@@ -69,7 +69,7 @@ When Neovim sends information regarding the text in the command-line, it's in th
 > );
 > ```
 
-We use the [cmdline.__lines()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L96-#161) function to create the lines of text the user will see.
+We use the [cmdline.__lines()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L96-L161) function to create the lines of text the user will see.
 
 The text creation can be divided into **3** parts,
 
@@ -155,7 +155,7 @@ Cursor position is given as a parameter for the `cmdline_show` & `cmdline_pos` e
 > **Why fake the cursor?**
 > Because otherwise there's flickering issues with the cursor and the cursor will *fly out of the screen* when resizing the window.
 
-We use [cmdline.__lines()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L164-#243) function first to retrieve the lines of text to show on the screen. We will then use this piece of code to get the **width** of the fake cursor.
+We use [cmdline.__lines()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L164-L243) function first to retrieve the lines of text to show on the screen. We will then use this piece of code to get the **width** of the fake cursor.
 
 ```lua
 -- `pos` is the byte-index of the cursor.
@@ -230,9 +230,9 @@ end
 
 ## 🪟 Command-line window
 
-The command-line window is created by the [cmdline.__render()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L246-#376) function.
+The command-line window is created by the [cmdline.__render()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L246-L376) function.
 
-Initially a `hidden window` is created by the [cmdline.__prepare()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L54-#90).
+Initially a `hidden window` is created by the [cmdline.__prepare()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L54-L90).
 
 > **Why a hidden window?**
 > Neovim will sometimes not show newly created window when handling UI events so by having an already open window we don't encounter the bug where the command-line window doesn't get shown when changing modes.
