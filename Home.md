@@ -2,6 +2,10 @@
 
 A blueprint/guide for ricing Neovim's UI using `Lua`.
 
+## 📚 Table of contents
+
+- [Modifying Neovim's UI with lua]()
+
 ## 📐 Architecture
 
 ```txt
