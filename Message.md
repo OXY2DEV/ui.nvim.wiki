@@ -23,6 +23,44 @@ vim.ui_attach(namespace, {
 end);
 ```
 
+## 📜 Event list
+
+The message UI receives the following events,
+
+- `msg_show`
+  Triggered whenever a new message should be shown.
+
+>[!WARNING]
+> This event is trigger in `fast event` context(see `:h api-fast`) so have to wait for Neovim to get out of fast event to actually do stuff.
+>
+> During fast event most API functions(`vim.api`) won't work, Vimscript functions(`vim.fn`) also won't work so make sure you don't run any of those. You can use `vim.schedule()` to get out of it.
+
+- `msg_clear`
+  Triggered when all open messages should be cleared.
+
+>[!NOTE]
+> This event gets fired for a lot of different things. In most cases you can ignore it.
+
+- `msg_showmode`
+  Used for showing mode(e.g. `-- INSERT --`) and macro recording messages(e.g. `recording @q`).
+
+  You can safely handle these in the `statusline` so you can safely ignore this event.
+
+- `msg_showcmd`
+  Triggered when the last commands preview should be shown.
+
+- `msg_ruler`
+  Triggered when the ruler should be shown. This can be handled by your `statusline`.
+
+- `msg_history_show`
+  Triggered when the message history should be shown.
+
+>[!NOTE]
+> If there's no message, running `:messages` won't trigger this event.
+
+- `msg_history_hide`
+  Triggered when the message history should be hidden. Normally, this should be ignored.
+
 ## 📥 Storing messages
 
 Messages are stored in 2 different places, [message.visible](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L34-L35) and [message.history](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L36-L37).
