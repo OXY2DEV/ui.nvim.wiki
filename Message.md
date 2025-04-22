@@ -189,4 +189,64 @@ for h, hl in ipairs(highlights) do
 end
 ```
 
+------
+
+These aren't required for the UI. But I thought I should explain how the other parts of `message.lua` works.
+
+Feel free to skip these!
+
+## ✨ Decorations
+
+`ui.nvim` allows adding icons and highlight group to the message.
+
+The decorations are defined like `virtual text`(a list of `{ text, highlight group }` tuples).
+
+> **Why virtual text?**
+> Because many of the other `Neovim` options follow this pattern(window title/footer, foldtext, extmarks etc.) and it's easy to understand and write.
+
+Now, normally just passing this to `nvim_buf_set_extmark()` would be enough. However, the notification window I made has text *wrapped* so simply adding an extmark doesn't look good and we can't check where the text has been wrapped with ease either.
+
+So, we will turn this into text that will be shown in the `statuscolumn` of the notification window.
+
+But to communicate with the statuscolumn, we export the decorations into [message.decorations](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L40). We than use the lines line number(`vim.v.lnum`, this is 1-indexed) to determine what(icon, padding or tail) to show.
+
+The text transformation looks like this.
+
+```lua
+local parts = {
+	{ "Some " },
+    { "special", "Special" },
+    { " text" }
+};
+local statuscolumn = "";
+
+for p, part in ipairs(parts) do
+	if type(part[2]) == "string" then
+    	statuscolumn = statuscolumn .. string.format("%%#%s#%s", part[2], part[1]);
+
+        if p ~= #parts then
+        	-- This fakes the behavior of virtual text.
+            -- And prevents colors from bleeding out.
+        	statuscolumn = statuscolumn .. "%#Normal#";
+        end
+    else
+    	statuscolumn = statuscolumn .. part[1];
+    end
+end
+```
+
+You can check the statuscolumn used by this plugin in [message.statuscolumn](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L47-L86).
+
+## 📐 Notification window dimensions
+
+Figuring out the width & height of the `notification window` may seem harder than it actually is.
+
+For the width we will use the help of `vim.fn.strdisplaywidth()` to determine the width of each line. Then, we will clamp it between a minimum & maximum value(the default is `0` & `0.5 * display width`).
+
+We can then used the **clamped width** and divide each lines width with it(you have to floor the result too). Add all of them together and you have a rough estimate of the height of the window.
+
+>[!NOTE]
+> When opening the window make sure you also count how width the `statuscolumn` is!
+
+
 
