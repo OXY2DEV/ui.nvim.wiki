@@ -44,3 +44,149 @@ Whenever a `msg_show` event is triggered, the message gets either sent to [messa
 > Certain messages get redirected to special functions, e.g. [message.__list()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L420-L526) for list type messages and [message.__confirm()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L338-L416) for confirmation style messages).
 
 
+## 💭 Message to text
+
+Messages are provided by `Neovim` as lists of `{ attribute id, text, highlight id }`, unlike the command-line where we used `attribute id` we will have to use `highlight id` for the highlighting.
+
+>[!WARNING]
+> Parts of the message can have newlines(`\n`) in them! Do not directly write them to the buffer.
+
+You can turn message data into text and highlight regions like so,
+
+```lua
+---@param id integer Highlight group ID.
+---@return string Highlight group name.
+local function id_to_hl (id)
+    return vim.fn.synIDattr(vim.fn.synIDtrans(id), "name")
+end
+
+------------------------------------------------------------------------------
+
+---@class part Message part.
+---
+---@field [1] integer Attribute ID.
+---@field [2] string Message text.
+---@field [3] integer Highlight group ID.
+
+---@class hl_region A single highlight region.
+---
+---@field [1] integer Start byte index.
+---@field [2] integer End byte index.
+---@field [3] string Highlight group name.
+
+---@alias hl_regions hl_region[] Highlight regions for a line.
+
+------------------------------------------------------------------------------
+
+local function process_msg (msg_parts)
+    ---@type string[]
+    local lines = { "" };
+    ---@type hl_regions[]
+    local highlights = { {} };
+
+    ------------------------------------------------------------------------------
+
+    --- Handles a part of the message that has no `\n`.
+    ---@param part part
+    local function handle (part)
+        table.insert(highlights[#highlights], {
+            #lines[#lines],
+            #lines[#lines] + #part[2],
+
+            id_to_hl(part[3])
+        });
+
+        lines[#lines] = lines[#lines] .. part[2];
+    end
+
+    --- Handles a part of the message that has `\n`.
+    ---@param part part
+    local function handle_newline (part)
+        ---@type string[]
+        local text_parts = vim.split(part[2], "\n", {});
+
+        for p, text_part in ipairs(text_parts) do
+            if p == 1 then
+                lines[#lines] = lines[#lines] .. text_part;
+
+                table.insert(highlights[#highlights], {
+                    #lines[#lines],
+                    #lines[#lines] + #text_part,
+
+                    id_to_hl(part[3])
+                });
+            else
+                table.insert(lines, text_part);
+
+                table.insert(highlights], {
+                    {
+                        0,
+                        #text_part,
+
+                        id_to_hl(part[3])
+                    }
+                });
+            end
+        end
+    end
+
+    -- `msg_parts` is a list of message parts.
+
+    for _, part in ipairs(msg_parts) do
+        if string.match(part[2], "\n") then
+            handle_newline(part);
+        else
+            handle(part);
+        end
+    end
+
+    return lines, highlights;
+end
+```
+
+You can iterate over messages and create list of lines & highlights. You can then use `vim.list_extend()` to merge them together
+
+```lua
+local lines, highlights = {}, {};
+
+---@type integer[]
+local IDs = vim.tbl_keys(mesaage.visible);
+table.sort(IDs);
+
+for _, ID in ipairs(IDs) do
+	-- Assuming each entry has the following structure,
+    -- {
+    --     kind = "echo",
+    --     content = { ... }
+    -- }
+	local msg_lines, msg_highlights = process_msg(message.visible[ID].content);
+
+    lines = vim.list_extend(lines, msg_lines);
+    highlights = vim.list_extend(highlights, msg_highlights);
+end
+
+vim.api.nvim_buf_clear_namespace(msg.buffer, msg.namespace, 0, -1);
+vim.api.nvim_buf_set_lines(msg.buffer, 0, -1, false, lines);
+
+for h, hl in ipairs(highlights) do
+	for _, entry in ipairs(hl) do
+    	-- entry[3] may sometimes be "".
+    	pcall(
+        	vim.api.nvim_buf_set_extmark,
+
+            msg.buffer,
+            msg.namespace,
+
+            h - 1,
+            entry[1],
+
+            {
+            	end_col = entry[2],
+                hl_group = entry[3]
+            }
+        );
+    end
+end
+```
+
+
