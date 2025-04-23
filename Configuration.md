@@ -3,7 +3,7 @@
 This plugin can be configured via the `setup()` function. You can check the default configuration [here](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/spec.lua#L5-L1000).
 
 >[!TIP]
-> You can find the type definitions for the options [here](hhttps://github.com/OXY2DEV/ui.nvim/tree/main/lua/definitions).
+> You can find the type definitions for the options [here](https://github.com/OXY2DEV/ui.nvim/tree/main/lua/definitions).
 
 ```lua
 require("ui").setup({
