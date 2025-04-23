@@ -1,10 +1,15 @@
 # 💻 ui.nvim
 
-A blueprint/guide for ricing Neovim's UI using `Lua`.
+A blueprint/template/guide for ricing Neovim's UI using `Lua`.
 
 ## 📚 Table of contents
 
+- [Configuring UI.nvim](https://github.com/OXY2DEV/ui.nvim/wiki/Configuration)
+
 - [Modifying Neovim's UI with lua](https://github.com/OXY2DEV/ui.nvim/wiki/UI)
+- [Guide: Command-line](https://github.com/OXY2DEV/ui.nvim/wiki/Cmdline)
+- [Guide: Messages](https://github.com/OXY2DEV/ui.nvim/wiki/Messages)
+- [Guide: Pop-up menu](https://github.com/OXY2DEV/ui.nvim/wiki/Popupmenu)
 
 ## 📐 Architecture
 
