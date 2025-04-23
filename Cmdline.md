@@ -269,7 +269,7 @@ if not cmdline.window[tab] or not vim.api.nvim_win_is_valid(cmdline.window[tab])
 end
 ```
 
-Then when the `cmdline.__render()` function is called we change the window's configuration likes so,
+Then when the `cmdline.__render()` function is called we change the window's configuration like so,
 
 > If it isn't obvious we have have already called `cmdline.__prepare()`.
 
