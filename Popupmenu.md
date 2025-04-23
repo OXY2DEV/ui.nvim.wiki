@@ -39,7 +39,7 @@ The completion menu text is shown differently based on the `current mode`.
 
 ### 📐 Single line(strip style)
 
-This is used in `command` mode and is created by [popup.__strip_renderer()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/popup.lua#L17-L280) function.
+This is used in `command` mode and is created by [popup.__strip_renderer()](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/popup.lua#L171-L280) function.
 
 It creates a single line by iterating over the lines and applying the highlights to the regions covered by each item.
 
@@ -49,7 +49,7 @@ The text is then sent to `nvim_buf_set_lines()` and the highlights are iterated 
 
 ### 📐 Multi line(completion style)
 
-This is used in other modes and is created by [popup.__completion_renderer()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/popup.lua#L283-L386) function.
+This is used in other modes and is created by [popup.__completion_renderer()](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/popup.lua#L283-L384) function.
 
 The rendering process here is a single for loop that adds a new line to the buffer(via `nvim_buf_set_lines(buffer, -1, -1, false, { ... })` and an extmark for that line.
 

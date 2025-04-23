@@ -4,7 +4,7 @@ A blueprint/guide for ricing Neovim's UI using `Lua`.
 
 ## 📚 Table of contents
 
-- [Modifying Neovim's UI with lua]()
+- [Modifying Neovim's UI with lua](https://github.com/OXY2DEV/ui.nvim/wiki/UI)
 
 ## 📐 Architecture
 
@@ -42,7 +42,7 @@ plugin/ui.lua
 
 Everything starts at the `vim.ui_attach()` function in `ui.lua`. The UI events captured by it gets sent to one of the sub-modules(`ui/cmdline.lua`, `ui/message.lua`, `ui/popup.lua`, `ui/linegrid.lua`).
 
-A map(see [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui.lua#L9-L39)) is used to determine the sub-module an event is supposed to go to.
+A map(see [here](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui.lua#L8-L42)) is used to determine the sub-module an event is supposed to go to.
 
 ## 📝 Event handling
 
@@ -52,7 +52,7 @@ Event callbacks wrapped in a `pcall()` to prevent internal errors from disruptin
 
 ### 🔰 Command-line
 
-The command-line(aka `cmdline.lua`) sub-module works by updating a command-line state variable(see [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua#L15-L21)).
+The command-line(aka `cmdline.lua`) sub-module works by updating a command-line state variable(see [here](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/cmdline.lua#L15-L24)).
 
 The state later gets read by the `__render()` function which populates a buffer with the necessary lines of text. This buffer then gets shown in a window.
 
@@ -60,7 +60,7 @@ The state later gets read by the `__render()` function which populates a buffer 
 
 ### 🔰 Messages
 
-The messages sub-module(aka `mesaage.lua`) works by using a table(see [here](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L34-L37)) to store messages.
+The messages sub-module(aka `mesaage.lua`) works by using a table(see [here](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L34-L37)) to store messages.
 
 > Messages initially gets stored in the `message.visible` table which represents the messages that will be shown to the user. Each message entry later gets removed from this table, which hides them from the user.
 >

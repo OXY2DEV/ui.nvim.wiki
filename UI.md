@@ -43,7 +43,7 @@ This page explains how the [ui.lua](https://github.com/OXY2DEV/ui.nvim/blob/main
 
 The custom UI can be enabled by triggering the `attach()` function. This function triggers `vim.ui_attach()`(see `:h vim.ui_attach()`) and redirects UI events to the various sub-modules.
 
-> [A map](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui.lua#L9-L43) is used to determine where an event should go to.
+> [A map](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui.lua#L8-L42) is used to determine where an event should go to.
 
 You can visualize how events are handled like so,
 
