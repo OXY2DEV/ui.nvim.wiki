@@ -10,7 +10,7 @@ A blueprint/template/guide for ricing Neovim's UI using `Lua`.
 
 - [Modifying Neovim's UI with lua](https://github.com/OXY2DEV/ui.nvim/wiki/UI)
 - [Guide: Command-line](https://github.com/OXY2DEV/ui.nvim/wiki/Cmdline)
-- [Guide: Messages](https://github.com/OXY2DEV/ui.nvim/wiki/Messages)
+- [Guide: Message](https://github.com/OXY2DEV/ui.nvim/wiki/Message)
 - [Guide: Pop-up menu](https://github.com/OXY2DEV/ui.nvim/wiki/Popupmenu)
 
 ## 📐 Architecture
