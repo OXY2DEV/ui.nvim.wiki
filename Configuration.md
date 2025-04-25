@@ -147,6 +147,7 @@ message = {
     message_winconfig = {},
     list_winconfig = {},
     confirm_winconfig = {},
+    showcmd_winconfig = {},
 
     is_list = function ()
         return false;
@@ -163,6 +164,13 @@ message = {
     },
     msg_styles = {
         default = {}
+    },
+
+    showcmd = {
+        max_width = 20,
+        modifier = function ()
+            return {};
+        end
     }
 }
 ```
@@ -197,6 +205,12 @@ Configuration table for the list message window. Has the same options as `{opts}
 - Type: `table`
 
 Configuration table for the confirmation message window. Has the same options as `{opts}` in `nvim_open_win()`.
+
+### showcmd_winconfig
+
+- Type: `table`
+
+Configuration table for the `showcmd` message window. Has the same options as `{opts}` in `nvim_open_win()`.
 
 ### is_list
 
@@ -248,7 +262,7 @@ example = {
 
 #### condition
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.fragment[][]): boolean`
+- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): boolean`
 
 Condition for this style.
 
@@ -272,7 +286,7 @@ Height of the confirmation window.
 
 #### modifier
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.fragment[][]): { lines: string[], extmarks: ui.message.fragment[][] }`
+- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
 
 Used to modify the contents of the message.
 
@@ -327,7 +341,7 @@ example = {
 
 #### condition
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.fragment[][]): boolean`
+- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): boolean`
 
 Condition for this style.
 
@@ -388,7 +402,7 @@ The number of milliseconds the message should be visible for.
 
 #### modifier
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.fragment[][]): { lines: string[], extmarks: ui.message.fragment[][] }`
+- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
 
 Used to modify the contents of the message.
 
@@ -503,4 +517,28 @@ Maximum height of the menu(when the menu is shown under cursor).
 - Type: `[ string, string? ][]`
 
 Allows adding some tooltip to the menu(the window must have a border for it to work outside of command mode).
+
+### showcmd
+
+Configuration options for the showcmd messages. It has the following structure,
+
+```lua
+showcmd = {
+	max_width = math.floor(vim.o.columns * 0.5),
+
+    modifier = nil
+}
+```
+
+#### max_width
+
+- Type: `integer`
+
+Maximum width of the showcmd window.
+
+#### modifier
+
+- Type: `fun(msg: ui.mesaage.fragment[], lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
+
+Modifier for the showcmd message.
 
