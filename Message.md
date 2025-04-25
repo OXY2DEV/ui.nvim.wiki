@@ -1,5 +1,7 @@
 # 💻 Mesaage
 
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/repo/ui.nvim-messages.png">
+
 > This file explains how the [ui/message.lua](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua) file works.
 
 You can change how the messages look by listening to the `ext_messages` events. This will however auto enables `ext_cmdline` & `ext_linegrid` too.
