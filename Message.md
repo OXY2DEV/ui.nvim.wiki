@@ -1,6 +1,8 @@
 # 💻 Mesaage
 
-<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/repo/ui.nvim-messages.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-messages.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-message_list.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-message_history_internal.png">
 
 > This file explains how the [ui/message.lua](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua) file works.
 

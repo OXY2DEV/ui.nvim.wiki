@@ -1,6 +1,8 @@
 # 💻 Command-line
 
-<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/repo/ui.nvim-cmdline.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-cmdline.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-cmdline_block.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-cmdline_input.png">
 
 > This file explains how the [ui/cmdline.lua](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/cmdline.lua) file works.
 
@@ -232,7 +234,7 @@ end
 
 ## 🪟 Command-line window
 
-<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/repo/ui.nvim-cmdline_custom.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-cmdline_custom.png">
 
 The command-line window is created by the [cmdline.__render()](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/cmdline.lua#L248-L380) function.
 

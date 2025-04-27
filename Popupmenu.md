@@ -1,6 +1,7 @@
 # 💻 Pop-up menu
 
-<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/repo/ui.nvim-popupmenu.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-popupmenu.png">
+<img src="https://github.com/OXY2DEV/ui.nvim/blob/images/images/ui.nvim-popupmenu_cmp.png">
 
 > This file explains how the [ui/cmdline.lua](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/popup.lua) file works.
 
