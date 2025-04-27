@@ -192,7 +192,7 @@ You can iterate over messages and create list of lines & highlights. You can the
 local lines, highlights = {}, {};
 
 ---@type integer[]
-local IDs = vim.tbl_keys(mesaage.visible);
+local IDs = vim.tbl_keys(message.visible);
 table.sort(IDs);
 
 for _, ID in ipairs(IDs) do

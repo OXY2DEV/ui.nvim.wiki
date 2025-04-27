@@ -262,7 +262,7 @@ example = {
 
 #### condition
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): boolean`
+- Type: `fun(msg: ui.message.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): boolean`
 
 Condition for this style.
 
@@ -286,7 +286,7 @@ Height of the confirmation window.
 
 #### modifier
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
+- Type: `fun(msg: ui.message.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
 
 Used to modify the contents of the message.
 
@@ -341,13 +341,13 @@ example = {
 
 #### condition
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): boolean`
+- Type: `fun(msg: ui.message.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): boolean`
 
 Condition for this style.
 
 #### decorations
 
-- Type: `ui.mesaage.decorations`
+- Type: `ui.message.decorations`
 
 Decorations for the message. It has the following structure,
 
@@ -402,7 +402,7 @@ The number of milliseconds the message should be visible for.
 
 #### modifier
 
-- Type: `fun(msg: ui.mesaage.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
+- Type: `fun(msg: ui.message.entry, lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
 
 Used to modify the contents of the message.
 
@@ -538,7 +538,7 @@ Maximum width of the showcmd window.
 
 #### modifier
 
-- Type: `fun(msg: ui.mesaage.fragment[], lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
+- Type: `fun(msg: ui.message.fragment[], lines: string[], extmarks: ui.message.hl_fragment[][]): { lines: string[], extmarks: ui.message.hl_fragment[][] }`
 
 Modifier for the showcmd message.
 

@@ -17,7 +17,7 @@ A blueprint/template/guide for ricing Neovim's UI using `Lua`.
 
 ```txt
 ui.lua ─── vim.ui_attach() ┬┬─> cmdline.lua ──> handle() ──> state change ──> __render() | __close()
-                           │└─> mesaage.lua ──> handle() ──> __add() | __replace() | __confirm() | __list() ──> __render() 
+                           │└─> message.lua ──> handle() ──> __add() | __replace() | __confirm() | __list() ──> __render() 
                            └──> popup.lua   ──> handle() ──> state change ──> __render()
 
                            ───> linegrid.lua ──> handle()
@@ -35,7 +35,7 @@ You can visualize the files like so,
 plugin/ui.lua
  │    ↓
  │  ui.lua ┬┬┬─> cmdline.lua
- │         ││└─> mesaage.lua 
+ │         ││└─> message.lua 
  │         │└──> popup.lua 
  │         └───> linegrid.lua 
  │
@@ -67,7 +67,7 @@ The state later gets read by the `__render()` function which populates a buffer 
 
 ### 🔰 Messages
 
-The messages sub-module(aka `mesaage.lua`) works by using a table(see [here](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L34-L37)) to store messages.
+The messages sub-module(aka `message.lua`) works by using a table(see [here](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L34-L37)) to store messages.
 
 > Messages initially gets stored in the `message.visible` table which represents the messages that will be shown to the user. Each message entry later gets removed from this table, which hides them from the user.
 >
