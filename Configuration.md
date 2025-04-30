@@ -100,7 +100,7 @@ The `state` looks something like this,
 
 - Type: `string`
 
-Highlight group for the cursor.
+Highlight group for the `special character` shown under cursor(see `<CTRL-v>`).
 
 #### filetype
 
