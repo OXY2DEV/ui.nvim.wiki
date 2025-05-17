@@ -162,6 +162,7 @@ Used by the messages. It has the following structure,
 ---@type ui.config.message
 message = {
     enable = true,
+    respect_replace_last = true,
 
     history_preference = "vim",
     max_lines = nil,
@@ -205,6 +206,16 @@ message = {
 - Default: `true`
 
 Whether to use custom messages.
+
+### respect_replace_last
+
+- Type: `boolean`
+- Default: `true`
+
+When set to `false`, every, yes **every**, message will be be shown as individual message.
+
+>[!NOTE]
+> This may cause performance issues if messages are spammed!
 
 ### history_preference
 
