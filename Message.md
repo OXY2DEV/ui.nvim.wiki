@@ -67,11 +67,11 @@ The message UI receives the following events,
 
 ## 📥 Storing messages
 
-Messages are stored in 2 different places, [message.visible](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L34-L35) and [message.history](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L36-L37).
+Messages are stored in 2 different places, [message.visible](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L51-52) and [message.history](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L51-L52).
 
 `message.visible` is used for temporarily showing messages to the user and `message.history` is used for the internal message history. Both of these have the structure of a `map` where the key is the ID of the message and the value is the message itself.
 
-An ID(see `message.id`) is used to determine the **key** used for a message.
+The ID(see `:help ui-message`) is used to determine the **key** used for a message.
 
 > **Why a map instead of a list?**
 > While using a list would make this simpler, the messages in `message.visible` can be removed in any order and at any time. So, using a list would mean I would need to prevent *holes* from appearing in the list and list operations tend to take more time in general.
@@ -80,11 +80,10 @@ This method also makes replacing already visible messages with new messages easi
 
 ------
 
-Whenever a `msg_show` event is triggered, the message gets either sent to [message.__add()](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L214-L279) or [message.__replace()](https://github.com/OXY2DEV/ui.nvim/blob/main/lua/ui/message.lua#L284-L344).
+Whenever a `msg_show` event is triggered, the message gets either sent to [message.msg_show()](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L323-L373).
 
 >[!IMPORTANT]
-> Certain messages get redirected to special functions, e.g. [message.__list()](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L432-L538) for list type messages and [message.__confirm()](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L350-L428) for confirmation style messages).
-
+> Certain messages get redirected to special functions, e.g. [message.msg_list()](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L255-L321) for list type messages and [message.msg_confirm()](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L175-L253) for confirmation style messages).
 
 ## 💭 Message to text
 
@@ -250,7 +249,7 @@ Now, normally just passing this to `nvim_buf_set_extmark()` would be enough. How
 
 So, we will turn this into text that will be shown in the `statuscolumn` of the notification window.
 
-But to communicate with the statuscolumn, we export the decorations into [message.decorations](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L39-L40). We than use the lines line number(`vim.v.lnum`, this is 1-indexed) to determine what(icon, padding or tail) to show.
+But to communicate with the statuscolumn, we export the decorations into [message.visible_decorations & message.history_decorations](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L57-L61). We than use the lines line number(`vim.v.lnum`, this is 1-indexed) to determine what(icon, padding or tail) to show.
 
 The text transformation looks like this.
 
@@ -277,7 +276,7 @@ for p, part in ipairs(parts) do
 end
 ```
 
-You can check the statuscolumn used by this plugin in [message.statuscolumn](https://github.com/OXY2DEV/ui.nvim/blob/4c2aeb8847677e318f835f710fdc7f0073c6f719/lua/ui/message.lua#L47-L84).
+You can check the statuscolumn used by this plugin in [message.statuscolumn](https://github.com/OXY2DEV/ui.nvim/blob/40b4e212282c713e3866bebb68633af2dfa6e6f5/lua/ui/message.lua#L734-L767).
 
 ## 📐 Notification window dimensions
 
